@@ -1,0 +1,82 @@
+# Production stack (runs on the server; reached only through the Cloudflare Tunnel).
+#
+#   Cloudflare edge ─► cloudflared ─► gateway (nginx, host routing, rate limits) ─► web
+#
+# No service publishes a host port. Local testing: see docker-compose.local.yml.
+
+x-hardening: &hardening
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "5"
+
+services:
+  web:
+    <<: *hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-web:${IMAGE_TAG:-latest}
+    build:
+      context: ./apps/web
+      args:
+        VITE_SITE_URL: https://${DOMAIN:-zailabs.vn}
+    tmpfs:
+      - /tmp
+    networks:
+      - edge
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+
+  gateway:
+    <<: *hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-gateway:${IMAGE_TAG:-latest}
+    build:
+      context: ./nginx
+    environment:
+      DOMAIN: ${DOMAIN:-zailabs.vn}
+    tmpfs:
+      - /tmp
+    networks:
+      - edge
+    depends_on:
+      - web
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+
+  cloudflared:
+    <<: *hardening
+    image: cloudflare/cloudflared:2026.11.1
+    command: tunnel --no-autoupdate run
+    environment:
+      # Remotely-managed tunnel; public hostnames are configured in the Cloudflare
+      # dashboard to point at http://gateway:8080 (see cloudflare/README.md).
+      # Empty = cloudflared exits with "token required" (see `docker compose logs cloudflared`).
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    networks:
+      - edge
+    depends_on:
+      - gateway
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 128M
+
+networks:
+  edge:
+    driver: bridge
+    ipam:
+      config:
+        # nginx/nginx.conf trusts CF-Connecting-IP only from this subnet.
+        - subnet: 10.203.30.0/24

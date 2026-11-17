@@ -1,0 +1,18 @@
+.logo {
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  line-height: 1.65;
+}
+.logo i {
+  font-style: normal;
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0 4px;
+  margin: 0 1px;
+  line-height: 1.25;
+}

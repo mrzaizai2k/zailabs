@@ -1,0 +1,36 @@
+.rows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 980px;
+  margin: 46px auto 0;
+}
+.row {
+  display: block;
+  height: 100%;
+  background: var(--dark-card);
+  border: 1px solid var(--dark-line);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: left;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  transition: border-color 0.2s;
+}
+.row:hover {
+  border-color: var(--lime);
+}
+.row small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 6px;
+}
+@media (max-width: 760px) {
+  .rows {
+    grid-template-columns: 1fr 1fr;
+  }
+}

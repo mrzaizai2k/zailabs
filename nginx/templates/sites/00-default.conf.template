@@ -1,0 +1,7 @@
+# Any Host we don't serve (IP scans, random hostnames): close the connection.
+server {
+    listen 8080 default_server;
+    server_name _;
+    access_log /dev/stdout json;
+    return 444;
+}

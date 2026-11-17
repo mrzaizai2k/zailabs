@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Node / web apps ----
+node_modules/
+.react-router/
+apps/*/build/
+playwright-report/
+test-results/
+.lighthouseci/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example

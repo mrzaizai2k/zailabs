@@ -1,0 +1,134 @@
+/* ---------- pricing model ---------- */
+.model {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-top: 56px;
+  text-align: left;
+}
+.model :is(h2, h3) {
+  font-size: 24px;
+}
+.plus {
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--slate);
+}
+.amt {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin: 12px 0 4px;
+}
+.amt small {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--slate);
+}
+/* visible "price not set yet" marker — must be gone before launch */
+.pending {
+  background: #fff7d6;
+  border: 1px dashed #e2b400;
+  color: #7a5b00;
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+.list {
+  margin-top: 16px;
+}
+.list li {
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 15px;
+  color: var(--mute);
+}
+.list li::before {
+  content: "✓  ";
+  color: var(--blue);
+  font-weight: 800;
+}
+.terms {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 28px;
+}
+.terms li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- steps: big 01–04 counters ---------- */
+.steps {
+  counter-reset: step;
+}
+.steps > * {
+  counter-increment: step;
+}
+.steps > *::before {
+  content: "0" counter(step);
+  display: block;
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1;
+}
+.steps > :nth-child(odd)::before {
+  color: var(--slate);
+}
+
+/* ---------- promise yes / no ---------- */
+.promiseList {
+  margin-top: 14px;
+}
+.promiseList li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.promiseList li::before {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  margin-right: 12px;
+  font-weight: 900;
+}
+.yes .promiseList li::before {
+  content: "✓";
+  background: var(--lime);
+}
+.no .promiseList li {
+  color: var(--mute);
+}
+.no .promiseList li::before {
+  content: "✕";
+  background: #eef1f5;
+  color: var(--slate);
+}
+
+@media (max-width: 760px) {
+  .model {
+    grid-template-columns: 1fr;
+  }
+  .plus {
+    font-size: 32px;
+  }
+}

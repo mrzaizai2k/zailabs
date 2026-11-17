@@ -1,0 +1,32 @@
+/* Design tokens, ported 1:1 from docs/design/zailabs-website-tabs.html */
+:root {
+  --paper: #f2f5f8;
+  --card: #ffffff;
+  --ink: #0e0e10;
+  --ink2: #1b2433;
+  /* mockup had #64748b (4.35:1 on --paper, fails WCAG AA for 13px labels); nudged to 4.75:1 */
+  --slate: #5e6e84;
+  --mute: #4b5565;
+  --line: #dce3eb;
+  --grid: #e3e9f0;
+  --lime: #c6f432;
+  --lime2: #d4fa4a;
+  --blue: #2f5bff;
+  --dark: #0e0e10;
+  --zalo: #0068ff;
+
+  /* dark-surface greys (contact + footer) */
+  --dark-grid: #1c1c21;
+  --dark-card: #17171b;
+  --dark-line: #2a2a30;
+  --dark-text: #b9bcc4;
+  --dark-mute: #8a8a8f;
+
+  --font: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --wrap: 1160px;
+  --gutter: 22px;
+  --header-h: 66px;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-lift: 0 22px 40px -28px rgba(14, 14, 16, 0.4);
+}

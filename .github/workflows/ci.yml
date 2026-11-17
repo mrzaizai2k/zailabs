@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web — typecheck, prerender, check HTML
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run check:build
+      - name: Audit production dependencies
+        run: npm audit --audit-level=high --omit=dev
+
+  stack:
+    name: Docker stack — build and smoke test
+    runs-on: ubuntu-latest
+    needs: web
+    env:
+      COMPOSE: docker compose -f docker-compose.yml -f docker-compose.local.yml
+      BASE: http://127.0.0.1:8088
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build and start (no tunnel)
+        run: $COMPOSE up -d --build
+      - name: Smoke test through the gateway
+        run: |
+          for i in $(seq 1 30); do
+            curl -fsS -H 'Host: zailabs.vn' "$BASE/" >/dev/null && break
+            sleep 1
+          done
+          code() { curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" "$BASE$2"; }
+          curl -fsS -H 'Host: zailabs.vn' "$BASE/dich-vu" | grep -q '<h1'
+          test "$(code zailabs.vn /dich-vu/)" = 301   # trailing slash stripped
+          test "$(code zailabs.vn /khong-co)" = 404   # real 404 status
+          test "$(code www.zailabs.vn /)" = 301        # www -> apex
+          curl -sI -H 'Host: zailabs.vn' "$BASE/" | grep -qi '^x-content-type-options: nosniff'
+      - name: Logs on failure
+        if: failure()
+        run: $COMPOSE logs --no-color
+      - if: always()
+        run: $COMPOSE down

@@ -1,0 +1,18 @@
+# Main site: https://${DOMAIN}  ->  web container (static prerendered HTML)
+server {
+    listen 8080;
+    server_name ${DOMAIN};
+
+    location / {
+        set $upstream http://web:8080;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+}
+
+# www -> apex (exact server_name, so it wins over the demo wildcard regex in Phase 4)
+server {
+    listen 8080;
+    server_name www.${DOMAIN};
+    return 301 https://${DOMAIN}$request_uri;
+}

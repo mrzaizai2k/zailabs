@@ -1,0 +1,13 @@
+# Local override: build from source, expose the gateway on localhost only, no tunnel.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+#   curl -H 'Host: zailabs.vn' http://127.0.0.1:8088/dich-vu
+#
+services:
+  gateway:
+    ports:
+      - "127.0.0.1:${LOCAL_PORT:-8088}:8080"
+
+  cloudflared:
+    # Not started locally unless you run with `--profile tunnel`.
+    profiles: ["tunnel"]
