@@ -1,0 +1,27 @@
+# Customer sites: https://<slug>.${DOMAIN}  ->  container `client-<slug>` on the zailabs-edge network.
+#
+# Each customer site lives in its own repo and compose project (e.g. mrzaizai2k/sunny-homestay)
+# and joins the shared network with the alias `client-<slug>`. Adding a customer needs no change here.
+#
+# - Only containers that opt in with the `client-` prefix are reachable: web.${DOMAIN},
+#   gateway.${DOMAIN}, cloudflared.${DOMAIN} resolve to nothing and get a 404.
+# - Unknown or stopped slug: Docker DNS has no such name (or nothing listens) -> 502 -> 404 here.
+# - www.${DOMAIN} and ${DOMAIN} keep their own server blocks: exact names win over this regex.
+# - Docker resolves names per request (resolver in nginx.conf), so the gateway starts
+#   and keeps serving zailabs.vn even when no customer container is running.
+server {
+    listen 8080;
+    server_name ~^(?<slug>[a-z0-9]+(?:-[a-z0-9]+)*)\.${DOMAIN}$;
+
+    location / {
+        set $upstream http://client-$slug:8080;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+
+    error_page 502 503 504 =404 @no_site;
+    location @no_site {
+        default_type text/plain;
+        return 404 "Not found\n";
+    }
+}

@@ -1,6 +1,7 @@
 # Production stack (runs on the server; reached only through the Cloudflare Tunnel).
 #
 #   Cloudflare edge ─► cloudflared ─► gateway (nginx, host routing, rate limits) ─► web
+#                                                                                  └► client-<slug> (customer sites, other repos)
 #
 # No service publishes a host port. Local testing: see docker-compose.local.yml.
 
@@ -75,6 +76,9 @@ services:
 
 networks:
   edge:
+    # Fixed name so customer-site stacks (separate repos) can join it as an external network,
+    # e.g. sunny-homestay/deploy/docker-compose.yml -> container `client-sunny-homestay`.
+    name: zailabs-edge
     driver: bridge
     ipam:
       config:

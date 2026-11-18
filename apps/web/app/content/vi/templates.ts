@@ -20,4 +20,17 @@ export const templates: TemplatesContent = {
     { slug: "cay-canh", name: "Cây cảnh", body: "Danh mục cây, giá, cách chăm, giao hàng." },
   ],
   note: "Ví dụ minh họa. Sẽ thay bằng ảnh chụp màn hình web mẫu thật.",
+  demos: {
+    label: "Web Zai làm cho tiệm thật",
+    items: [
+      {
+        name: "Sunny Homestay Pleiku",
+        kind: "Homestay",
+        body: "Phòng, khu vườn, bản đồ chỗ chơi quanh Pleiku, gọi và nhắn Zalo đặt phòng. Có tiếng Anh cho khách nước ngoài.",
+        url: "https://sunny-homestay.zailabs.vn",
+        image: "/demos/sunny-homestay.webp",
+        cta: "Xem web demo →",
+      },
+    ],
+  },
 };

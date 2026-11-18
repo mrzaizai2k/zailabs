@@ -39,6 +39,21 @@ export default function Templates() {
         ))}
       </CardGrid>
       <p className={styles.demo}>{t.note}</p>
+
+      <p className={styles.demosLabel}>{t.demos.label}</p>
+      <CardGrid cols={2} className={styles.demosGrid}>
+        {t.demos.items.map((d) => (
+          <Card key={d.url} className={styles.demoCard}>
+            <img className={styles.demoShot} src={d.image} alt="" width={640} height={400} loading="lazy" decoding="async" />
+            <span className={styles.kind}>{d.kind}</span>
+            <CardTitle>{d.name}</CardTitle>
+            <CardText>{d.body}</CardText>
+            <a className={styles.demoLink} href={d.url} target="_blank" rel="noopener">
+              {d.cta}
+            </a>
+          </Card>
+        ))}
+      </CardGrid>
     </Section>
   );
 }

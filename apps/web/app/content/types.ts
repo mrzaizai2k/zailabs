@@ -78,6 +78,20 @@ export type TemplatesContent = {
   head: SectionHead;
   items: { slug: "quan-an" | "toc-nail" | "spa" | "cay-canh"; name: string; body: string }[];
   note: string;
+  /** Websites built for real customers, each live on its own <slug>.zailabs.vn subdomain. */
+  demos: {
+    label: string;
+    items: {
+      name: string;
+      kind: string;
+      body: string;
+      /** Absolute URL of the customer site (its own repo, served behind the gateway). */
+      url: string;
+      /** Preview image under public/, 640×400. */
+      image: string;
+      cta: string;
+    }[];
+  };
 };
 
 export type PricingContent = {

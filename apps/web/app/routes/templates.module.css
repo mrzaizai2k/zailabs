@@ -18,3 +18,48 @@
   margin-top: 10px;
   text-align: center;
 }
+
+/* ---------- live customer demos (each on its own <slug>.zailabs.vn) ---------- */
+.demosLabel {
+  margin-top: 64px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-align: left;
+}
+.demosGrid {
+  margin-top: 18px;
+}
+.demoCard {
+  display: flex;
+  flex-direction: column;
+}
+.demoShot {
+  width: calc(100% + 16px);
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: -8px -8px 18px;
+}
+.kind {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 800;
+  background: var(--lime);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+.demoLink {
+  margin-top: auto;
+  padding-top: 14px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.demoLink:hover {
+  text-decoration: underline;
+}

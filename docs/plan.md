@@ -36,6 +36,7 @@ Assumed domain: **zailabs.vn**. It is one config value (`SITE_URL`), so it's eas
 | Fonts | Self-hosted Be Vietnam Pro woff2 (vietnamese + latin subsets), 4 weights, the heading weight preloaded | No third-party request. Less CLS. |
 | Analytics | Cloudflare Web Analytics (cookieless) + Search Console. Umami later if you need Zalo/phone click events. | No cookie banner and ~0 KB of JS. |
 | Repo | `apps/web` (zailabs.vn) + `apps/demos` (*.zailabs.vn) as independent apps (no workspaces). Infra folders the same as in Portfolio. | Each subdomain builds and deploys on its own. Familiar layout. |
+| Customer sites | **One repo per customer** (e.g. `mrzaizai2k/sunny-homestay`), never inside this repo. Each runs as container `client-<slug>` on the shared `zailabs-edge` network; the gateway routes `<slug>.zailabs.vn` to it (`nginx/templates/sites/20-clients.conf.template`). | Real client data stays private and has its own lifecycle (pitch → live → handed over). A new customer needs no change here. |
 | Hosting | Own server: Docker Compose → `gateway` nginx → per-app nginx containers, with `cloudflared` **as a compose service** (token tunnel) | Same model as Portfolio but reproducible. No inbound ports open on the server. |
 | CI/CD | GitHub Actions: CI on PRs. On `main`, build images → GHCR, then a deploy job on a **self-hosted runner on the server** runs `compose pull && up -d`, then purges the Cloudflare cache. | Works behind the tunnel (outbound only). Rollback = previous image tag. |
 
