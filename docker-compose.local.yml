@@ -1,9 +1,20 @@
 # Local override: build from source, expose the gateway on localhost only, no tunnel.
 #
-#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+# Full local deploy (zailabs.vn + customer subdomains), open in the browser:
+#   docker compose --env-file local.env -f docker-compose.yml -f docker-compose.local.yml up -d --build
+#   http://zailabs.localhost:8088              (browsers resolve *.localhost to 127.0.0.1)
+#   http://sunny-homestay.zailabs.localhost:8088  (after starting that repo's deploy/ stack)
+#
+# Without --env-file (what CI does) the domain stays zailabs.vn; test with a Host header:
 #   curl -H 'Host: zailabs.vn' http://127.0.0.1:8088/dich-vu
 #
 services:
+  web:
+    build:
+      args:
+        # Absolute URLs in the HTML (canonical, sitemap, links to customer subdomains).
+        VITE_SITE_URL: ${SITE_URL:-https://${DOMAIN:-zailabs.vn}}
+
   gateway:
     ports:
       - "127.0.0.1:${LOCAL_PORT:-8088}:8080"

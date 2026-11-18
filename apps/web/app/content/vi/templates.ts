@@ -27,7 +27,7 @@ export const templates: TemplatesContent = {
         name: "Sunny Homestay Pleiku",
         kind: "Homestay",
         body: "Phòng, khu vườn, bản đồ chỗ chơi quanh Pleiku, gọi và nhắn Zalo đặt phòng. Có tiếng Anh cho khách nước ngoài.",
-        url: "https://sunny-homestay.zailabs.vn",
+        slug: "sunny-homestay",
         image: "/demos/sunny-homestay.webp",
         cta: "Xem web demo →",
       },

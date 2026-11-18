@@ -85,8 +85,8 @@ export type TemplatesContent = {
       name: string;
       kind: string;
       body: string;
-      /** Absolute URL of the customer site (its own repo, served behind the gateway). */
-      url: string;
+      /** Subdomain of the customer site: "sunny-homestay" → sunny-homestay.<this site's domain>. */
+      slug: string;
       /** Preview image under public/, 640×400. */
       image: string;
       cta: string;

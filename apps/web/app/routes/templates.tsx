@@ -1,5 +1,6 @@
 import { Card, CardGrid, CardText, CardTitle } from "~/components/ui/Card";
 import { Section } from "~/components/ui/Section";
+import { clientSiteUrl } from "~/config/site";
 import type { TemplatesContent } from "~/content/types";
 import { templates as vi } from "~/content/vi/templates";
 import { pick, useLocale } from "~/i18n/locale";
@@ -43,12 +44,12 @@ export default function Templates() {
       <p className={styles.demosLabel}>{t.demos.label}</p>
       <CardGrid cols={2} className={styles.demosGrid}>
         {t.demos.items.map((d) => (
-          <Card key={d.url} className={styles.demoCard}>
+          <Card key={d.slug} className={styles.demoCard}>
             <img className={styles.demoShot} src={d.image} alt="" width={640} height={400} loading="lazy" decoding="async" />
             <span className={styles.kind}>{d.kind}</span>
             <CardTitle>{d.name}</CardTitle>
             <CardText>{d.body}</CardText>
-            <a className={styles.demoLink} href={d.url} target="_blank" rel="noopener">
+            <a className={styles.demoLink} href={clientSiteUrl(d.slug)} target="_blank" rel="noopener">
               {d.cta}
             </a>
           </Card>
