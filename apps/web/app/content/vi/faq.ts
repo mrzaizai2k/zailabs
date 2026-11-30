@@ -23,7 +23,7 @@ export const faq: FaqContent = {
     },
     {
       q: "Web có bị khóa như page không?",
-      a: "Web không phụ thuộc thuật toán hay bộ lọc của mạng xã hội, chỉ cần nội dung đúng luật. Khi page gặp sự cố, ZaiLabs bật dòng thông báo khẩn trên web trong ngày để khách biết tiệm vẫn hoạt động.",
+      a: "Web không phụ thuộc thuật toán hay bộ lọc của mạng xã hội, chỉ cần nội dung đúng luật.",
     },
     {
       q: "Tôi không rành máy tính, có dùng được không?",
@@ -39,7 +39,7 @@ export const faq: FaqContent = {
     },
     {
       q: "Muốn đổi giá, thêm món thì sao?",
-      a: "Mỗi gói có lượt sửa hằng tháng: Nhanh và Riêng 1 lần, Tiệm Pro 3 lần, Trợ lý 5 lần. Tiệm Pro và Trợ lý còn tự sửa giá, món qua Google Sheet, web tự cập nhật. Bật thông báo khẩn khi page có chuyện thì không tính lượt.",
+      a: "Mỗi gói có lượt sửa hằng tháng: Nhanh và Riêng 5 lần, Tiệm Pro 15 lần, Trợ lý 25 lần. Tiệm Pro và Trợ lý còn tự sửa giá, món qua Google Sheet, web tự cập nhật.",
     },
     {
       q: "Nhắn thì bao lâu có người trả lời?",

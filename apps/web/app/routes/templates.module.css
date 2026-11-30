@@ -1,27 +1,6 @@
-.shot {
-  height: 180px;
-  border-radius: 14px;
-  margin: -8px -8px 18px;
-  display: flex;
-  align-items: flex-end;
-  padding: 16px;
-  color: #fff;
-  font-weight: 900;
-  font-size: 22px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-.demo {
-  font-size: 12px;
-  color: var(--slate);
-  font-style: italic;
-  margin-top: 10px;
-  text-align: center;
-}
-
 /* ---------- live customer demos (each on its own <slug>.zailabs.vn) ---------- */
 .demosLabel {
-  margin-top: 64px;
+  margin-top: 40px;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.08em;

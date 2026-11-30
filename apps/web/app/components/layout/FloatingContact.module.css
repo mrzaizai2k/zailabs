@@ -36,9 +36,17 @@
 
 .zalo {
   background: var(--zalo);
-  color: #fff;
+  overflow: hidden;
+  /* rounded square, the shape of the official Zalo icon */
+  border-radius: 16px;
   /* a soft ring that pulses three times after load, then stops */
   animation: pulse 2s ease-out 1.2s 3;
+}
+/* official Zalo logo, filling the button */
+.zaloIcon {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .call {
   background: var(--lime);

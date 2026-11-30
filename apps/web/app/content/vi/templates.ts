@@ -11,15 +11,8 @@ export const templates: TemplatesContent = {
     label: "Web mẫu theo ngành",
     l1: "Chọn một mẫu,",
     l2: "Zai [thay ảnh, thay giá]",
-    lead: "Không phải bắt đầu từ trang trắng. Anh chị chọn mẫu gần với tiệm mình, Zai đổi thành của tiệm.",
+    lead: "Không phải bắt đầu từ trang trắng. Xem web ZaiLabs đã làm, chọn kiểu gần với tiệm mình, Zai đổi thành của tiệm.",
   },
-  items: [
-    { slug: "quan-an", name: "Quán ăn", body: "Thực đơn, giá, giờ mở cửa, đặt bàn qua Zalo." },
-    { slug: "toc-nail", name: "Tóc & nail", body: "Bảng giá dịch vụ, hình mẫu, đặt lịch." },
-    { slug: "spa", name: "Spa", body: "Gói liệu trình, hình không gian, bản đồ." },
-    { slug: "cay-canh", name: "Cây cảnh", body: "Danh mục cây, giá, cách chăm, giao hàng." },
-  ],
-  note: "Ví dụ minh họa. Sẽ thay bằng ảnh chụp màn hình web mẫu thật.",
   demos: {
     label: "Web ZaiLabs đã làm",
     items: [

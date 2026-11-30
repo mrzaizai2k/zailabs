@@ -77,8 +77,6 @@ export type ServicesContent = {
 export type TemplatesContent = {
   meta: PageMeta;
   head: SectionHead;
-  items: { slug: "quan-an" | "toc-nail" | "spa" | "cay-canh"; name: string; body: string }[];
-  note: string;
   /** Websites ZaiLabs built: customer sites on <slug>.zailabs.vn, or external sites by URL. */
   demos: {
     label: string;

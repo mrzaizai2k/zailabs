@@ -3,29 +3,6 @@ import { common as vi } from "~/content/vi/common";
 import { pick, useLocale } from "~/i18n/locale";
 import styles from "./FloatingContact.module.css";
 
-/** Chat bubble with "Zalo" lettering, drawn in the button's text colour. */
-function ZaloIcon() {
-  return (
-    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
-      <path
-        d="M16 4C8.8 4 3 8.9 3 15c0 3.4 1.8 6.4 4.6 8.4L6.5 28l5-2.6c1.4.4 2.9.6 4.5.6 7.2 0 13-4.9 13-11S23.2 4 16 4Z"
-        fill="currentColor"
-      />
-      <text
-        x="16"
-        y="18.6"
-        textAnchor="middle"
-        fontSize="8.4"
-        fontWeight="800"
-        fontFamily="inherit"
-        fill="var(--zalo)"
-      >
-        Zalo
-      </text>
-    </svg>
-  );
-}
-
 /** Phone handset (outline style, 24px grid). */
 function PhoneIcon() {
   return (
@@ -52,7 +29,7 @@ export function FloatingContact() {
   return (
     <div className={styles.float}>
       <a className={`${styles.btn} ${styles.zalo}`} href={site.zalo} aria-label={t.zaloLabel}>
-        <ZaloIcon />
+        <img className={styles.zaloIcon} src="/icons/zalo.svg" width="52" height="52" alt="" decoding="async" />
         <span className={styles.hint} aria-hidden="true">
           {t.zaloHint}
         </span>
