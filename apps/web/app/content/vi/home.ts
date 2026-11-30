@@ -4,17 +4,17 @@ export const home: HomeContent = {
   meta: {
     title: "ZaiLabs – Website cho tiệm nhỏ, làm nhanh, giá nhỏ",
     description:
-      "Zai làm web một trang cho tiệm và hộ kinh doanh: bảng giá, hình, bản đồ, nút gọi và Zalo. Giá ghi rõ trước khi làm, chạy thử 1–2 tuần.",
+      "ZaiLabs làm web một trang cho tiệm và hộ kinh doanh: bảng giá, hình, bản đồ, nút gọi và Zalo. Từ 499.000đ, xem bản nháp miễn phí trước.",
   },
   hero: {
     brand: "ZAILABS",
     eyebrow: "Website · Tự động hóa · AI",
     l1: "Website cho tiệm nhỏ,",
     l2: "làm [nhanh, giá nhỏ]",
-    lead: "Mình là Zai. Zai làm web một trang cho tiệm và hộ kinh doanh: có bảng giá, hình, bản đồ, nút gọi và Zalo. Khách tìm là thấy, anh chị bớt gửi bảng giá qua tin nhắn.",
-    ctaPrimary: "Nhắn Zai qua Zalo",
+    lead: "ZaiLabs làm web một trang cho tiệm và hộ kinh doanh: có bảng giá, hình, bản đồ, nút gọi và Zalo. Khách tìm là thấy, anh chị bớt gửi bảng giá qua tin nhắn.",
+    ctaPrimary: "Nhắn ZaiLabs qua Zalo",
     ctaSecondary: "Xem web mẫu",
-    chips: ["Giá ghi rõ trước khi làm", "Chạy thử 1–2 tuần", "Không ràng buộc dài hạn"],
+    chips: ["Từ 499.000đ", "Xem bản nháp miễn phí", "Không ràng buộc dài hạn"],
     search: {
       query: "cơm tấm gần đây",
       url: "comtamcoba.vn",
@@ -93,15 +93,15 @@ export const home: HomeContent = {
     {
       page: "pricing",
       tag: "BẢNG GIÁ",
-      title: "Làm một lần, chăm mỗi tháng",
-      body: "Giá ghi rõ trước khi làm, chạy thử 1–2 tuần.",
+      title: "Bốn gói, giá ghi rõ",
+      body: "Từ 499.000đ + 50.000đ/tháng. Xem bản nháp trước, ưng mới cọc.",
       more: "Xem bảng giá →",
     },
     {
       page: "faq",
       tag: "HỎI ĐÁP",
       title: "Anh chị hay hỏi",
-      body: "Web có phải của tôi không? Không rành máy tính có dùng được không?",
+      body: "Web có phải của tôi không? Có Facebook rồi cần web làm gì? Bao lâu có web?",
       more: "Xem hỏi đáp →",
     },
   ],

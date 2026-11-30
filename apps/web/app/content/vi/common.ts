@@ -9,17 +9,17 @@ export const common: CommonContent = {
     services: "Dịch vụ",
     templates: "Web mẫu",
     pricing: "Bảng giá",
-    about: "Về Zai",
+    about: "Về ZaiLabs",
     faq: "Hỏi đáp",
     privacy: "Chính sách bảo mật",
   },
   headerCta: "Nhắn Zalo",
   contact: {
     num: "✦",
-    label: "Nói chuyện với Zai",
+    label: "Nói chuyện với ZaiLabs",
     l1: "Để máy làm,",
     l2: "bạn [rảnh tay]",
-    lead: "Nhắn Zai một câu. Nói chuyện 30 phút, không tính phí.",
+    lead: "Nhắn ZaiLabs một câu. Nói chuyện 15–30 phút, không tính phí, trả lời trong ngày.",
     rows: {
       call: "Gọi",
       zalo: "Zalo",
@@ -33,9 +33,10 @@ export const common: CommonContent = {
     privacy: "Chính sách bảo mật",
   },
   floating: {
-    zalo: "Zalo",
-    zaloLabel: "Nhắn Zai qua Zalo",
-    callLabel: "Gọi cho Zai",
+    zaloLabel: "Nhắn ZaiLabs qua Zalo",
+    zaloHint: "Nhắn Zalo",
+    callLabel: "Gọi cho ZaiLabs",
+    callHint: "0327 620 475",
   },
   notFound: {
     meta: {

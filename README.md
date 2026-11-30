@@ -66,6 +66,35 @@ curl -H 'Host: zailabs.vn' http://127.0.0.1:8088/dich-vu
 
 The gateway routes by `Host`, so send `Host: zailabs.vn` (or map it in your hosts file).
 
+## V1: run on the PC + laptop
+
+Until there are paying customers, the sites run on Bảo's PC (main) and laptop (backup + dev),
+reached only through one Cloudflare Tunnel. Both machines run the same stack and are two
+connectors of the same tunnel. Architecture: see the SAD doc (V1 section).
+
+One-time, in the Cloudflare dashboard:
+1. `zailabs.vn` zone is **Active** (nameservers moved to Cloudflare).
+2. Create one tunnel; public hostnames `zailabs.vn`, `www`, `*` → `HTTP gateway:8080`,
+   plus a proxied `CNAME * → <tunnel-id>.cfargotunnel.com` (see [`cloudflare/README.md`](cloudflare/README.md)).
+3. Web Analytics (cookieless) for `zailabs.vn`; add the domain to Google Search Console.
+
+On each machine:
+
+```bash
+cp .env.example .env         # DOMAIN=zailabs.vn, the SAME TUNNEL_TOKEN on both machines
+scripts/v1-up.sh             # zailabs + every repo in clients.list, tunnel on
+```
+
+- Add a customer/demo site: add its repo path to `clients.list`, then run `scripts/v1-up.sh` on **both** machines.
+  A machine missing a site answers 404 for part of the traffic.
+- Windows: start Docker Desktop on login (Settings → General) and turn off sleep on the PC.
+- Coding on the laptop: run `scripts/v1-up.sh --local` there, so visitors never hit a half-done build.
+- Uptime: a free UptimeRobot / Better Stack check on `https://zailabs.vn` and `https://sunny-homestay.zailabs.vn`.
+- Demo card images: `apps/web/scripts/shoot-demos.mjs`; link-preview image: `apps/web/scripts/make-og.mjs`.
+
+V2 (paid customers on Cloudflare Workers + R2, admin web, VPS for payments/DB/AI) is planned in
+the SAD doc and [`docs/hosting-plan.md`](docs/hosting-plan.md).
+
 ## Deploy (server)
 
 ```bash

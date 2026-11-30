@@ -1,6 +1,7 @@
 import { Card, CardGrid, CardTag, CardText, CardTitle } from "~/components/ui/Card";
 import { Section } from "~/components/ui/Section";
-import type { PricingContent } from "~/content/types";
+import { site } from "~/config/site";
+import type { PricingContent, PricingPlan } from "~/content/types";
 import { pricing as vi } from "~/content/vi/pricing";
 import { pick, useLocale } from "~/i18n/locale";
 import { localeFromPath } from "~/i18n/route-table";
@@ -15,38 +16,50 @@ export const meta: Route.MetaFunction = ({ location }) => {
   return buildMeta({ meta: pick(content, locale).meta, page: "pricing", locale });
 };
 
-function Price({ price, per, placeholder }: { price: string | null; per?: string; placeholder: string }) {
+function PlanCard({ plan, labels }: { plan: PricingPlan; labels: PricingContent["model"]["labels"] }) {
   return (
-    <p className={styles.amt}>
-      {price ?? <span className={styles.pending}>{placeholder}</span>}
-      {per && <small> {per}</small>}
-    </p>
-  );
-}
-
-function PriceCard({
-  plan,
-  per,
-  placeholder,
-  featured,
-}: {
-  plan: PricingContent["model"]["setup"];
-  per?: string;
-  placeholder: string;
-  featured?: boolean;
-}) {
-  return (
-    <Card featured={featured}>
-      <CardTag>{plan.tag}</CardTag>
-      <CardTitle>{plan.title}</CardTitle>
-      <Price price={plan.price} per={per} placeholder={placeholder} />
+    <Card featured={plan.id === "pro"} className={styles.plan}>
+      <div className={styles.planHead}>
+        <CardTitle>{plan.name}</CardTitle>
+        {plan.badge && <span className={styles.badge}>{plan.badge}</span>}
+      </div>
+      <p className={styles.forWho}>{plan.forWho}</p>
+      <p className={styles.amt}>{plan.setup}</p>
+      <p className={styles.amtLabel}>{labels.setup}</p>
+      {plan.setupNote && <p className={styles.note}>{plan.setupNote}</p>}
+      <p className={styles.monthly}>
+        + <strong>{plan.monthly}</strong>
+        {labels.monthly}
+        <span>
+          {labels.yearly} {plan.yearly}
+        </span>
+      </p>
+      <dl className={styles.facts}>
+        <div>
+          <dt>{labels.address}</dt>
+          <dd>{plan.address}</dd>
+        </div>
+        <div>
+          <dt>{labels.delivery}</dt>
+          <dd>{plan.delivery}</dd>
+        </div>
+      </dl>
       <ul className={styles.list}>
-        {plan.items.map((item) => (
+        {plan.includes.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
+      <a className={styles.cta} href={site.zalo}>
+        {labels.cta} →
+      </a>
     </Card>
   );
+}
+
+function Cell({ value }: { value: string | boolean }) {
+  if (value === true) return <span className={styles.yesMark}>✓</span>;
+  if (value === false) return <span className={styles.noMark}>–</span>;
+  return <>{value}</>;
 }
 
 export default function Pricing() {
@@ -55,16 +68,44 @@ export default function Pricing() {
   return (
     <>
       <Section head={model} as="h1">
-        <div className={styles.model}>
-          <PriceCard plan={model.setup} placeholder={model.pricePlaceholder} />
-          <div className={styles.plus} aria-hidden="true">
-            +
-          </div>
-          <PriceCard plan={model.care} per={model.care.per} placeholder={model.pricePlaceholder} featured />
+        <div className={styles.plans}>
+          {model.plans.map((plan) => (
+            <PlanCard key={plan.id} plan={plan} labels={model.labels} />
+          ))}
         </div>
-        <ul className={styles.terms}>
-          {model.terms.map((term) => (
-            <li key={term}>{term}</li>
+
+        <h2 className={styles.subhead}>{model.compare.title}</h2>
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th scope="col">{model.compare.head}</th>
+                {model.plans.map((plan) => (
+                  <th key={plan.id} scope="col" className={plan.id === "pro" ? styles.hot : undefined}>
+                    {plan.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {model.compare.rows.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  {row.values.map((v, i) => (
+                    <td key={model.plans[i].id} className={model.plans[i].id === "pro" ? styles.hot : undefined}>
+                      <Cell value={v} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 className={styles.subhead}>{model.conditionsTitle}</h2>
+        <ul className={styles.conditions}>
+          {model.conditions.map((c) => (
+            <li key={c}>{c}</li>
           ))}
         </ul>
       </Section>

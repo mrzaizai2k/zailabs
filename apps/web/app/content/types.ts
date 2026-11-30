@@ -30,7 +30,8 @@ export type CommonContent = {
     rows: { call: string; zalo: string; facebook: string; facebookValue: string; email: string };
   };
   footer: { place: string; privacy: string };
-  floating: { zalo: string; zaloLabel: string; callLabel: string };
+  /** Floating buttons: aria labels, and the hint shown beside each button on hover (desktop). */
+  floating: { zaloLabel: string; zaloHint: string; callLabel: string; callHint: string };
   notFound: { meta: PageMeta; head: SectionHead; back: string };
 };
 
@@ -78,30 +79,61 @@ export type TemplatesContent = {
   head: SectionHead;
   items: { slug: "quan-an" | "toc-nail" | "spa" | "cay-canh"; name: string; body: string }[];
   note: string;
-  /** Websites built for real customers, each live on its own <slug>.zailabs.vn subdomain. */
+  /** Websites ZaiLabs built: customer sites on <slug>.zailabs.vn, or external sites by URL. */
   demos: {
     label: string;
-    items: {
-      name: string;
-      kind: string;
-      body: string;
-      /** Subdomain of the customer site: "sunny-homestay" → sunny-homestay.<this site's domain>. */
-      slug: string;
-      /** Preview image under public/, 640×400. */
-      image: string;
-      cta: string;
-    }[];
+    items: DemoSite[];
   };
+};
+
+export type DemoSite = {
+  name: string;
+  kind: string;
+  body: string;
+  /** Preview image under public/ (1280×800 webp, made by scripts/shoot-demos.mjs). */
+  image: string;
+  cta: string;
+} & (
+  | {
+      /** Customer site on a subdomain: "sunny-homestay" → sunny-homestay.<this site's domain>. */
+      slug: string;
+      url?: never;
+    }
+  | { url: string; slug?: never }
+);
+
+export type PricingPlan = {
+  id: "nhanh" | "rieng" | "pro" | "tro-ly";
+  name: string;
+  /** Short badge, e.g. "Phổ biến". */
+  badge?: string;
+  forWho: string;
+  setup: string;
+  setupNote?: string;
+  monthly: string;
+  yearly: string;
+  address: string;
+  delivery: string;
+  /** What the plan adds on top of the shared base; shown as ✓ lines. */
+  includes: string[];
 };
 
 export type PricingContent = {
   meta: PageMeta;
   model: SectionHead & {
-    /** Shown while a price is null — must be replaced before launch. */
-    pricePlaceholder: string;
-    setup: { tag: string; title: string; price: string | null; items: string[] };
-    care: { tag: string; title: string; price: string | null; per: string; items: string[] };
-    terms: string[];
+    labels: {
+      setup: string;
+      monthly: string;
+      yearly: string;
+      address: string;
+      delivery: string;
+      cta: string;
+    };
+    plans: PricingPlan[];
+    /** Feature comparison: one row per feature, one cell per plan in `plans` order. */
+    compare: { title: string; head: string; rows: { label: string; values: (string | boolean)[] }[] };
+    conditionsTitle: string;
+    conditions: string[];
   };
   steps: SectionHead & { items: { title: string; body: string }[] };
   promise: SectionHead & {
@@ -113,7 +145,14 @@ export type PricingContent = {
 export type AboutContent = {
   meta: PageMeta;
   head: SectionHead;
-  founder: { name: string; bio: string; links: { label: string; href: string }[] };
+  team: {
+    title: string;
+    body: string[];
+    facts: { value: string; label: string }[];
+    linksLabel: string;
+    links: { label: string; href: string }[];
+  };
+  values: IconCard[];
 };
 
 export type FaqContent = {

@@ -21,15 +21,23 @@ export const templates: TemplatesContent = {
   ],
   note: "Ví dụ minh họa. Sẽ thay bằng ảnh chụp màn hình web mẫu thật.",
   demos: {
-    label: "Web Zai làm cho tiệm thật",
+    label: "Web ZaiLabs đã làm",
     items: [
       {
         name: "Sunny Homestay Pleiku",
-        kind: "Homestay",
+        kind: "Homestay · Web mẫu",
         body: "Phòng, khu vườn, bản đồ chỗ chơi quanh Pleiku, gọi và nhắn Zalo đặt phòng. Có tiếng Anh cho khách nước ngoài.",
         slug: "sunny-homestay",
         image: "/demos/sunny-homestay.webp",
         cta: "Xem web demo →",
+      },
+      {
+        name: "mrzaizai2k.com",
+        kind: "Portfolio",
+        body: "Web portfolio cho kỹ sư AI: giới thiệu bản thân, dự án AI và machine learning, kinh nghiệm, liên hệ. Hợp cho freelancer và người tìm việc.",
+        url: "https://mrzaizai2k.com",
+        image: "/demos/mrzaizai2k.webp",
+        cta: "Xem web →",
       },
     ],
   },

@@ -39,7 +39,11 @@ export function buildMeta({
     { property: "og:title", content: meta.title },
     { property: "og:description", content: meta.description },
     { property: "og:locale", content: OG_LOCALE[locale] },
-    { name: "twitter:card", content: "summary" },
+    // Link previews in Zalo/Facebook (made by scripts/make-og.mjs).
+    { property: "og:image", content: `${SITE_URL}/og.png` },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { name: "twitter:card", content: "summary_large_image" },
   ];
 
   if (noindex) tags.push({ name: "robots", content: "noindex, follow" });
