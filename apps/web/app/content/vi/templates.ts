@@ -25,6 +25,14 @@ export const templates: TemplatesContent = {
         cta: "Xem web demo →",
       },
       {
+        name: "Nhà Có Cây Quy Nhơn",
+        kind: "Tiệm cây · Web mẫu",
+        body: "Cửa hàng cây lọc theo loại, giỏ cây gửi đơn qua Messenger hoặc Zalo, góc quà tặng theo mùa và sổ tay chăm cây. Có tiếng Anh.",
+        slug: "nhacocay",
+        image: "/demos/nhacocay.webp",
+        cta: "Xem web demo →",
+      },
+      {
         name: "mrzaizai2k.com",
         kind: "Portfolio",
         body: "Web portfolio cho kỹ sư AI: giới thiệu bản thân, dự án AI và machine learning, kinh nghiệm, liên hệ. Hợp cho freelancer và người tìm việc.",

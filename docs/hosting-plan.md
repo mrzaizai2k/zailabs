@@ -198,6 +198,7 @@ Create a project `zailabs` → environment `production`, then add each app:
 |---|---|---|---|---|
 | zailabs.vn | `zailabs` / `main` | Dockerfile, base directory `/apps/web` | `http://zailabs.vn,http://www.zailabs.vn` | `VITE_SITE_URL=https://zailabs.vn` |
 | Sunny Homestay | `sunny-homestay` / `main` | Dockerfile, base directory `/` | `http://sunny-homestay.zailabs.vn` | `VITE_SITE_URL=https://sunny-homestay.zailabs.vn`, `VITE_ZAILABS_URL=https://zailabs.vn`, `VITE_NOINDEX=true`, `VITE_DEMO=true` |
+| Nhà Có Cây | `nhacocay` / `main` | Dockerfile, base directory `/` | `http://nhacocay.zailabs.vn` | `VITE_SITE_URL=https://nhacocay.zailabs.vn`, `VITE_ZAILABS_URL=https://zailabs.vn`, `VITE_NOINDEX=true`, `VITE_DEMO=true` |
 | Demo 2–5 | its repo / `main` | Dockerfile | `http://<slug>.zailabs.vn` | same pattern |
 
 For every app:

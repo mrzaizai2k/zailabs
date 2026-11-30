@@ -1,3 +1,4 @@
 # Customer and demo sites started by scripts/v1-up.sh, one repo path per line (relative to this repo).
 # Each repo has deploy/docker-compose.yml that runs container `client-<slug>` on the zailabs-edge network.
 ../sunny-homestay
+../nhacocay

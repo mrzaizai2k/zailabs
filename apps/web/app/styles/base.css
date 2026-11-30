@@ -13,6 +13,8 @@ html {
 }
 
 body {
+  /* full-bleed strips (e.g. the demo carousel) use 100vw, which includes the scrollbar */
+  overflow-x: clip;
   font-family: var(--font);
   color: var(--ink2);
   background-color: var(--paper);

@@ -1,4 +1,4 @@
-import { Card, CardGrid, CardText, CardTitle } from "~/components/ui/Card";
+import { DemoCarousel } from "~/components/ui/DemoCarousel";
 import { Section } from "~/components/ui/Section";
 import { clientSiteUrl } from "~/config/site";
 import type { DemoSite } from "~/content/types";
@@ -26,19 +26,7 @@ export default function Templates() {
   return (
     <Section head={t.head} as="h1">
       <p className={styles.demosLabel}>{t.demos.label}</p>
-      <CardGrid cols={2} className={styles.demosGrid}>
-        {t.demos.items.map((d) => (
-          <Card key={d.name} className={styles.demoCard}>
-            <img className={styles.demoShot} src={d.image} alt="" width={1280} height={800} loading="lazy" decoding="async" />
-            <span className={styles.kind}>{d.kind}</span>
-            <CardTitle>{d.name}</CardTitle>
-            <CardText>{d.body}</CardText>
-            <a className={styles.demoLink} href={demoHref(d)} target="_blank" rel="noopener">
-              {d.cta}
-            </a>
-          </Card>
-        ))}
-      </CardGrid>
+      <DemoCarousel items={t.demos.items} hrefFor={demoHref} />
     </Section>
   );
 }

@@ -89,7 +89,7 @@ scripts/v1-up.sh             # zailabs + every repo in clients.list, tunnel on
   A machine missing a site answers 404 for part of the traffic.
 - Windows: start Docker Desktop on login (Settings → General) and turn off sleep on the PC.
 - Coding on the laptop: run `scripts/v1-up.sh --local` there, so visitors never hit a half-done build.
-- Uptime: a free UptimeRobot / Better Stack check on `https://zailabs.vn` and `https://sunny-homestay.zailabs.vn`.
+- Uptime: a free UptimeRobot / Better Stack check on `https://zailabs.vn`, `https://sunny-homestay.zailabs.vn` and `https://nhacocay.zailabs.vn`.
 - Demo card images: `apps/web/scripts/shoot-demos.mjs`; link-preview image: `apps/web/scripts/make-og.mjs`.
 
 V2 (paid customers on Cloudflare Workers + R2, admin web, VPS for payments/DB/AI) is planned in
