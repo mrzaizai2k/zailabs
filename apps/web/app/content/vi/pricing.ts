@@ -29,7 +29,7 @@ export const pricing: PricingContent = {
         setup: "499.000đ",
         monthly: "50.000đ",
         yearly: "499.000đ",
-        address: "tenquan.zailabs.vn",
+        address: "tenquan.zailabs.studio",
         delivery: "3 ngày",
         includes: [
           "Web 1 trang: 15 món/dịch vụ, 8 ảnh",

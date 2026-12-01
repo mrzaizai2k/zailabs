@@ -12,7 +12,7 @@ import {
 } from "../app/i18n/route-table";
 
 export function siteUrlFromEnv(): string {
-  return (process.env.VITE_SITE_URL ?? "https://zailabs.vn").replace(/\/+$/, "");
+  return (process.env.VITE_SITE_URL ?? "https://zailabs.studio").replace(/\/+$/, "");
 }
 
 const abs = (siteUrl: string, path: string) => (path === "/" ? `${siteUrl}/` : `${siteUrl}${path}`);

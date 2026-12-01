@@ -86,7 +86,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
       <h1>{message}</h1>
       <p>{details}</p>
       <p>
-        <a href="/">← zailabs.vn</a>
+        <a href="/">← zailabs.studio</a>
       </p>
     </main>
   );

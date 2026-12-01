@@ -1,6 +1,6 @@
-# Hosting plan: zailabs.vn + ~5 demo sites on one cheap VPS
+# Hosting plan: zailabs.studio + ~5 demo sites on one cheap VPS
 
-Goal: put `zailabs.vn` and about five customer demo sites (`sunny-homestay.zailabs.vn`, …) online:
+Goal: put `zailabs.studio` and about five customer demo sites (`sunny-homestay.zailabs.studio`, …) online:
 - on a VPS, for **under 3,000,000 VND per year**
 - with a **Vercel-like workflow**: push to GitHub → the site rebuilds and goes live; a web dashboard to see deploys and logs
 - with **Cloudflare** in front (DNS, HTTPS, cache, protection), and no open web ports on the server
@@ -21,7 +21,7 @@ VND figures use roughly 1 EUR ≈ 30,000 VND and 1 USD ≈ 26,000 VND.
 | Uptime alerts | UptimeRobot or Better Stack free tier | free |
 | **Total** | | **≈ 2.2M VND** (≈ 2.6M with backups) |
 
-The domain renewal at HostingGuru is separate and not in this budget.
+The domain renewal at Hostinger is separate and not in this budget.
 
 ### Why these choices
 
@@ -53,7 +53,7 @@ Visitor ─HTTPS─► Cloudflare edge (DNS, SSL, cache, WAF, rate limit, HSTS)
                       ▼
                Coolify proxy (Traefik, port 80, localhost only)
      ┌───────────┬───────────┼─────────────────┬──────────────────┐
- zailabs.vn   www → apex   sunny-homestay.…   <demo-2…5>.…   coolify.zailabs.vn
+ zailabs.studio   www → apex   sunny-homestay.…   <demo-2…5>.…   coolify.zailabs.studio
   (web app)  (Cloudflare   (sunny-homestay   (one app per     (dashboard, behind
               redirect)      repo)             repo)           Cloudflare Access)
 ```
@@ -66,13 +66,12 @@ Visitor ─HTTPS─► Cloudflare edge (DNS, SSL, cache, WAF, rate limit, HSTS)
 
 ## 3. Domain: move DNS to Cloudflare (day 1, ~30 min + waiting)
 
-1. In Cloudflare: **Add a domain** → `zailabs.vn` → Free plan. Cloudflare imports existing records. Review them: keep any MX/TXT records that email needs, and delete any old A records for hosting you no longer use.
+1. In Cloudflare: **Add a domain** → `zailabs.studio` → Free plan. Cloudflare imports existing records. Review them: keep any MX/TXT records that email needs, and delete any old A records for hosting you no longer use.
 2. Cloudflare shows two nameservers (e.g. `xxx.ns.cloudflare.com`).
-3. In the **HostingGuru** control panel → domain management → change nameservers (DNS / "Đổi DNS") to those two. Remove HostingGuru's default nameservers.
-   - `.vn` changes go through VNNIC and can take a few hours, sometimes up to 24–48 hours.
-   - If the panel won't accept the change, open a support ticket. Some VN registrars do it by hand, and the domain's registrant information (CCCD) must be complete.
+3. In **Hostinger hPanel** → Domains → `zailabs.studio` → DNS / Nameservers → **Change nameservers** → *Use custom nameservers*, paste those two and remove Hostinger's. Turn DNSSEC off at Hostinger first.
+   - The change usually takes effect within 1–24 hours.
 4. Wait until Cloudflare shows the zone as **Active**. You can continue with sections 4–5 while waiting.
-5. Turn on **DNSSEC** in Cloudflare only if HostingGuru lets you add the DS record. If it doesn't, leave DNSSEC off; a half-configured DNSSEC breaks the domain.
+5. Turn on **DNSSEC** in Cloudflare then add its DS record in hPanel (Domains → DNSSEC). If it doesn't, leave DNSSEC off; a half-configured DNSSEC breaks the domain.
 
 ---
 
@@ -136,13 +135,13 @@ Visitor ─HTTPS─► Cloudflare edge (DNS, SSL, cache, WAF, rate limit, HSTS)
 
    | Hostname | Service |
    |---|---|
-   | `zailabs.vn` | `http://localhost:80` |
-   | `www.zailabs.vn` | `http://localhost:80` |
-   | `*.zailabs.vn` | `http://localhost:80` |
+   | `zailabs.studio` | `http://localhost:80` |
+   | `www.zailabs.studio` | `http://localhost:80` |
+   | `*.zailabs.studio` | `http://localhost:80` |
 
-   The wildcard covers every demo and `coolify.zailabs.vn`. A new demo needs **no DNS or tunnel change**, only a domain in Coolify.
+   The wildcard covers every demo and `coolify.zailabs.studio`. A new demo needs **no DNS or tunnel change**, only a domain in Coolify.
 4. Cloudflare creates the proxied CNAME records for you. Check that `*` and `@` show as **Proxied** (orange cloud).
-5. **In Coolify, enter domains with `http://`**, for example `http://sunny-homestay.zailabs.vn`. Cloudflare already provides HTTPS. An `https://` domain in Coolify makes Traefik try its own certificates and redirects, which causes redirect loops behind a tunnel.
+5. **In Coolify, enter domains with `http://`**, for example `http://sunny-homestay.zailabs.studio`. Cloudflare already provides HTTPS. An `https://` domain in Coolify makes Traefik try its own certificates and redirects, which causes redirect loops behind a tunnel.
 
 ### 6.2 SSL/TLS and security (one-time)
 
@@ -151,20 +150,20 @@ Visitor ─HTTPS─► Cloudflare edge (DNS, SSL, cache, WAF, rate limit, HSTS)
   - Always Use HTTPS: on
   - Minimum TLS 1.2, TLS 1.3 on
   - Automatic HTTPS Rewrites: on
-- **Certificates:** the free Universal SSL covers `zailabs.vn` and `*.zailabs.vn`, one level only. So demo names must be **one level**: `sunny-homestay.zailabs.vn` works, while `sunny.demo.zailabs.vn` would need a paid certificate.
+- **Certificates:** the free Universal SSL covers `zailabs.studio` and `*.zailabs.studio`, one level only. So demo names must be **one level**: `sunny-homestay.zailabs.studio` works, while `sunny.demo.zailabs.studio` would need a paid certificate.
 - **HSTS:** turn it on after everything works for a week. Start with a 6-month max-age, and add `includeSubDomains` once all demos are confirmed on HTTPS.
 - **Security:**
   - Bot Fight Mode on
   - the free managed WAF rules on
   - one **rate-limiting rule**, e.g. more than 100 requests per 10 s from one IP → block for 1 minute. This replaces the per-IP limit our nginx gateway did.
-- **Redirect rule:** `www.zailabs.vn/*` → `https://zailabs.vn/${1}`, 301, keeping the query string. This replaces the gateway's www redirect.
-- **Email Routing (optional, free):** `hello@zailabs.vn` → your Gmail.
+- **Redirect rule:** `www.zailabs.studio/*` → `https://zailabs.studio/${1}`, 301, keeping the query string. This replaces the gateway's www redirect.
+- **Email Routing (optional, free):** `hello@zailabs.studio` → your Gmail.
 
 ### 6.3 Cache: fast in Vietnam even though the server is in Europe
 
 - **`/assets/*`:** content-hashed files. Our nginx already sends `immutable`, so Cloudflare caches them by default.
 - **Cache Rule for the HTML pages:**
-  - Hostname ends with `zailabs.vn` and the URI doesn't start with `/cdn-cgi` → **Eligible for cache**
+  - Hostname ends with `zailabs.studio` and the URI doesn't start with `/cdn-cgi` → **Eligible for cache**
   - **Edge TTL:** 2 hours
   - **Browser TTL:** respect the origin (`no-cache`)
 
@@ -174,8 +173,8 @@ Visitor ─HTTPS─► Cloudflare edge (DNS, SSL, cache, WAF, rate limit, HSTS)
 
 ### 6.4 Protect the Coolify dashboard
 
-1. In Coolify **Settings → Instance**, set the instance domain to `http://coolify.zailabs.vn`.
-2. Go to Cloudflare **Zero Trust → Access → Applications → Self-hosted** and add `coolify.zailabs.vn`. Policy: allow your email only, with a one-time PIN by email. Free for up to 50 users.
+1. In Coolify **Settings → Instance**, set the instance domain to `http://coolify.zailabs.studio`.
+2. Go to Cloudflare **Zero Trust → Access → Applications → Self-hosted** and add `coolify.zailabs.studio`. Policy: allow your email only, with a one-time PIN by email. Free for up to 50 users.
 
    Now nobody can even reach the Coolify login page without passing Cloudflare Access first.
 3. After that, the SSH tunnel to port 8000 is no longer needed.
@@ -196,19 +195,19 @@ Create a project `zailabs` → environment `production`, then add each app:
 
 | App | Repo / branch | Build | Domain(s) in Coolify | Build variables |
 |---|---|---|---|---|
-| zailabs.vn | `zailabs` / `main` | Dockerfile, base directory `/apps/web` | `http://zailabs.vn,http://www.zailabs.vn` | `VITE_SITE_URL=https://zailabs.vn` |
-| Sunny Homestay | `sunny-homestay` / `main` | Dockerfile, base directory `/` | `http://sunny-homestay.zailabs.vn` | `VITE_SITE_URL=https://sunny-homestay.zailabs.vn`, `VITE_ZAILABS_URL=https://zailabs.vn`, `VITE_NOINDEX=true`, `VITE_DEMO=true` |
-| Nhà Có Cây | `nhacocay` / `main` | Dockerfile, base directory `/` | `http://nhacocay.zailabs.vn` | `VITE_SITE_URL=https://nhacocay.zailabs.vn`, `VITE_ZAILABS_URL=https://zailabs.vn`, `VITE_NOINDEX=true`, `VITE_DEMO=true` |
-| Demo 2–5 | its repo / `main` | Dockerfile | `http://<slug>.zailabs.vn` | same pattern |
+| zailabs.studio | `zailabs` / `main` | Dockerfile, base directory `/apps/web` | `http://zailabs.studio,http://www.zailabs.studio` | `VITE_SITE_URL=https://zailabs.studio` |
+| Sunny Homestay | `sunny-homestay` / `main` | Dockerfile, base directory `/` | `http://sunny-homestay.zailabs.studio` | `VITE_SITE_URL=https://sunny-homestay.zailabs.studio`, `VITE_ZAILABS_URL=https://zailabs.studio`, `VITE_NOINDEX=true`, `VITE_DEMO=true` |
+| Nhà Có Cây | `nhacocay` / `main` | Dockerfile, base directory `/` | `http://nhacocay.zailabs.studio` | `VITE_SITE_URL=https://nhacocay.zailabs.studio`, `VITE_ZAILABS_URL=https://zailabs.studio`, `VITE_NOINDEX=true`, `VITE_DEMO=true` |
+| Demo 2–5 | its repo / `main` | Dockerfile | `http://<slug>.zailabs.studio` | same pattern |
 
 For every app:
 - **Port:** set the exposed port to **8080**, which our nginx-unprivileged images listen on.
 - **Build variables:** tick "Build variable" for every `VITE_*` value. Vite bakes them in at build time, so a runtime-only variable has no effect.
 - **Health check:** path `/healthz`. Our nginx already answers it.
 - **Turn on "Auto deploy" on push.**
-- **Optional preview deployments for pull requests:** use a one-level pattern such as `http://pr{{pr_id}}-sunny.zailabs.vn` so the free certificate covers it.
+- **Optional preview deployments for pull requests:** use a one-level pattern such as `http://pr{{pr_id}}-sunny.zailabs.studio` so the free certificate covers it.
 
-Adding demo number 6 later takes about 5 minutes: new repo from the Sunny template, then a new Coolify app with domain `http://<slug>.zailabs.vn`, then push. No DNS, tunnel or gateway change.
+Adding demo number 6 later takes about 5 minutes: new repo from the Sunny template, then a new Coolify app with domain `http://<slug>.zailabs.studio`, then push. No DNS, tunnel or gateway change.
 
 ### 7.3 Option: build in GitHub Actions instead of on the VPS
 
@@ -227,7 +226,7 @@ Start with on-server builds, which are simpler, and switch only if needed.
 
 | Repo | Change | Why |
 |---|---|---|
-| zailabs | Set `DOMAIN` / `VITE_SITE_URL` to the real domain if it isn't `zailabs.vn`. Nothing else for the web app | `clientSiteUrl()` already derives `https://<slug>.zailabs.vn` from `VITE_SITE_URL` |
+| zailabs | Set `DOMAIN` / `VITE_SITE_URL` to the real domain if it isn't `zailabs.studio`. Nothing else for the web app | `clientSiteUrl()` already derives `https://<slug>.zailabs.studio` from `VITE_SITE_URL` |
 | zailabs | Document in `README.md` and `docs/plan.md` that production uses Coolify + Cloudflare Tunnel, and that `docker-compose*.yml` + `nginx/` are for local runs | Avoids confusion later |
 | zailabs | Optional: `.github/workflows/deploy.yml` for the build-in-Actions route (7.3) and cache purge | Only if 7.3 is used |
 | sunny-homestay (and each demo) | Nothing. The Dockerfile, build args and `/healthz` already fit | |
@@ -239,7 +238,7 @@ Merge the current branches first: `feat/web-foundation` → `feat/client-subdoma
 
 ## 9. Monitoring, backups, upkeep
 
-- **Uptime:** UptimeRobot or Better Stack free, checking `https://zailabs.vn` and one demo every 5 minutes, with alerts to email or Telegram.
+- **Uptime:** UptimeRobot or Better Stack free, checking `https://zailabs.studio` and one demo every 5 minutes, with alerts to email or Telegram.
 - **Coolify notifications:** deploy failed / server unreachable, sent to Telegram.
 - **Backups:**
   - The site code lives in GitHub and the images can be rebuilt, so the server holds almost nothing unique.
@@ -262,25 +261,25 @@ Merge the current branches first: `feat/web-foundation` → `feat/client-subdoma
 
 ## 10. Go-live checklist
 
-- [ ] Cloudflare zone **Active**; `dig NS zailabs.vn` shows the Cloudflare nameservers
-- [ ] `curl -I https://zailabs.vn` → 200, `server: cloudflare`, our security headers present
-- [ ] `curl -I https://www.zailabs.vn/dich-vu` → 301 to `https://zailabs.vn/dich-vu`
-- [ ] `curl -I https://sunny-homestay.zailabs.vn` → 200 with `x-robots-tag: noindex`
-- [ ] `https://unknown-slug.zailabs.vn` → 404 (Coolify's default for unknown hosts), not another site's content
-- [ ] The `/web-mau` card on zailabs.vn opens the Sunny demo
+- [ ] Cloudflare zone **Active**; `dig NS zailabs.studio` shows the Cloudflare nameservers
+- [ ] `curl -I https://zailabs.studio` → 200, `server: cloudflare`, our security headers present
+- [ ] `curl -I https://www.zailabs.studio/dich-vu` → 301 to `https://zailabs.studio/dich-vu`
+- [ ] `curl -I https://sunny-homestay.zailabs.studio` → 200 with `x-robots-tag: noindex`
+- [ ] `https://unknown-slug.zailabs.studio` → 404 (Coolify's default for unknown hosts), not another site's content
+- [ ] The `/web-mau` card on zailabs.studio opens the Sunny demo
 - [ ] Second request shows `cf-cache-status: HIT` for HTML and `/assets/*`
 - [ ] Port scan of the server IP from outside shows nothing open except 22, and only from your IP
-- [ ] `coolify.zailabs.vn` asks for the Cloudflare Access email PIN
+- [ ] `coolify.zailabs.studio` asks for the Cloudflare Access email PIN
 - [ ] Push a one-word change to sunny-homestay `main` → live in about 2 minutes, without touching the server
 - [ ] Uptime monitor and Telegram alerts receive a test alert
-- [ ] Submit `https://zailabs.vn/sitemap.xml` to Google Search Console. Not the demos: they are noindex on purpose
+- [ ] Submit `https://zailabs.studio/sitemap.xml` to Google Search Console. Not the demos: they are noindex on purpose
 
 ## 11. Timeline
 
 | When | Work |
 |---|---|
 | Day 1 | Nameservers to Cloudflare (then wait), buy the VPS and harden it, install Coolify |
-| Day 2 | Tunnel and Cloudflare settings, connect GitHub, deploy zailabs.vn and Sunny, run the checklist |
+| Day 2 | Tunnel and Cloudflare settings, connect GitHub, deploy zailabs.studio and Sunny, run the checklist |
 | Day 3 | Add the other demos (~5 min each once the repos exist), cache rule, HSTS, monitoring |
 | Later | Build in Actions + automatic cache purge (7.3) if needed; n8n or other automation tools on the same server |
 

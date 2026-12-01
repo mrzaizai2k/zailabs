@@ -11,7 +11,7 @@ Requirements from you:
 - More animation, but still fast.
 - Vietnamese + English at launch.
 - Production-grade SEO and security.
-- Subdomains that host live **template demo sites** (e.g. `quan-an.zailabs.vn`).
+- Subdomains that host live **template demo sites** (e.g. `quan-an.zailabs.studio`).
 
 What Portfolio does that we must **not** copy:
 - **CRA is client-side only.** Google gets an empty shell, and Zalo/Facebook link previews show nothing. CRA is also deprecated.
@@ -21,7 +21,7 @@ What Portfolio does that we must **not** copy:
 - **A Node `serve` container serves static files.** nginx can do this with fewer moving parts.
 - **Bootstrap + tsParticles add weight** that we don't need.
 
-Assumed domain: **zailabs.vn**. It is one config value (`SITE_URL`), so it's easy to change.
+Assumed domain: **zailabs.studio**. It is one config value (`SITE_URL`), so it's easy to change.
 
 ---
 
@@ -35,8 +35,8 @@ Assumed domain: **zailabs.vn**. It is one config value (`SITE_URL`), so it's eas
 | i18n | VI at root and EN under `/en/`, with **localized slugs**. Content lives in typed TS modules, with no i18n runtime library. | Fast (no runtime), and TypeScript enforces EN/VI key parity. The route table drives hreflang and the sitemap. |
 | Fonts | Self-hosted Be Vietnam Pro woff2 (vietnamese + latin subsets), 4 weights, the heading weight preloaded | No third-party request. Less CLS. |
 | Analytics | Cloudflare Web Analytics (cookieless) + Search Console. Umami later if you need Zalo/phone click events. | No cookie banner and ~0 KB of JS. |
-| Repo | `apps/web` (zailabs.vn) + `apps/demos` (*.zailabs.vn) as independent apps (no workspaces). Infra folders the same as in Portfolio. | Each subdomain builds and deploys on its own. Familiar layout. |
-| Customer sites | **One repo per customer** (e.g. `mrzaizai2k/sunny-homestay`), never inside this repo. Each runs as container `client-<slug>` on the shared `zailabs-edge` network; the gateway routes `<slug>.zailabs.vn` to it (`nginx/templates/sites/20-clients.conf.template`). | Real client data stays private and has its own lifecycle (pitch → live → handed over). A new customer needs no change here. |
+| Repo | `apps/web` (zailabs.studio) + `apps/demos` (*.zailabs.studio) as independent apps (no workspaces). Infra folders the same as in Portfolio. | Each subdomain builds and deploys on its own. Familiar layout. |
+| Customer sites | **One repo per customer** (e.g. `mrzaizai2k/sunny-homestay`), never inside this repo. Each runs as container `client-<slug>` on the shared `zailabs-edge` network; the gateway routes `<slug>.zailabs.studio` to it (`nginx/templates/sites/20-clients.conf.template`). | Real client data stays private and has its own lifecycle (pitch → live → handed over). A new customer needs no change here. |
 | Hosting | Own server: Docker Compose → `gateway` nginx → per-app nginx containers, with `cloudflared` **as a compose service** (token tunnel) | Same model as Portfolio but reproducible. No inbound ports open on the server. |
 | CI/CD | GitHub Actions: CI on PRs. On `main`, build images → GHCR, then a deploy job on a **self-hosted runner on the server** runs `compose pull && up -d`, then purges the Cloudflare cache. | Works behind the tunnel (outbound only). Rollback = previous image tag. |
 
@@ -54,7 +54,7 @@ Visitor ──HTTPS──► Cloudflare edge (WAF, cache, Brotli, HTTP/3, HSTS)
                   - real client IP from CF-Connecting-IP
                   - per-IP rate limit, security headers, host routing
           ┌─────────────┼──────────────────────────────┐
-  zailabs.vn       www.zailabs.vn → 301 apex     <slug>.zailabs.vn
+  zailabs.studio       www.zailabs.studio → 301 apex     <slug>.zailabs.studio
      ▼                                                  ▼
    web  (nginx, static prerender)               demos (nginx, static; X-Robots-Tag: noindex)
                                                 unknown slug → 404
@@ -67,7 +67,7 @@ Visitor ──HTTPS──► Cloudflare edge (WAF, cache, Brotli, HTTP/3, HSTS)
 ```
 zailabs/
 ├── apps/
-│   ├── web/                         # zailabs.vn  (≈ Portfolio "frontend/")
+│   ├── web/                         # zailabs.studio  (≈ Portfolio "frontend/")
 │   │   ├── app/
 │   │   │   ├── root.tsx             # <html lang>, fonts, global CSS, analytics beacon
 │   │   │   ├── routes.ts            # generated from i18n/route-table.ts (both locales)
@@ -91,7 +91,7 @@ zailabs/
 │   │   ├── react-router.config.ts   # ssr:false, prerender: allPaths()
 │   │   ├── vite.config.ts, tsconfig.json, package.json
 │   │   └── Dockerfile               # node build stage → nginx-unprivileged static stage
-│   └── demos/                       # *.zailabs.vn template demos
+│   └── demos/                       # *.zailabs.studio template demos
 │       ├── app/templates/           # quan-an/, toc-nail/, spa/, cay-canh/ (theme components)
 │       ├── app/shops/*.json         # ShopConfig demo data (name, hours, menu, prices, map, zalo)
 │       ├── app/engine/              # ShopConfig type + shared blocks (Menu, Hours, MapEmbed, CTA bar, DemoRibbon)
@@ -122,8 +122,8 @@ zailabs/
 1. Move the mockup to `docs/design/`. Scaffold `apps/web` with the React Router v7 framework template (TS). Set `ssr:false` + `prerender`.
 2. Tooling: ESLint (flat config) + Prettier, `tsc --noEmit`, Vitest, Playwright. Add `.nvmrc` pinned to the current Node LTS. Use `npm ci` everywhere.
 3. Write the minimal `Dockerfile` (multi-stage → `nginxinc/nginx-unprivileged`) and the gateway nginx. Set up `docker-compose.yml` with `cloudflared` running a token tunnel.
-4. Deploy a "hello" page to zailabs.vn through the tunnel to prove the full path end to end. Confirm the prerendered `/404` + nginx `error_page 404` behavior here.
-- **Exit:** `curl -s https://zailabs.vn/ | grep '<h1'` shows server-rendered content, and the server has no open inbound ports.
+4. Deploy a "hello" page to zailabs.studio through the tunnel to prove the full path end to end. Confirm the prerendered `/404` + nginx `error_page 404` behavior here.
+- **Exit:** `curl -s https://zailabs.studio/ | grep '<h1'` shows server-rendered content, and the server has no open inbound ports.
 
 ### Phase 1: Port the mockup into React (VI) · ~3–4 days
 1. **Design system:** move `:root` variables into `styles/tokens.css`, and the grid background and typography into `base.css`. Map each mockup class to a component:
@@ -212,12 +212,12 @@ zailabs/
    - There are 4 themes: quan-an, toc-nail, spa, cay-canh.
    - Each `shops/<slug>.json` is fictional demo data (e.g. Cơm Tấm Cô Ba).
    - This same engine later becomes the base for real client sites.
-2. **One build, one container:** each demo is prerendered to `/<slug>/index.html` with shared hashed assets. Demos nginx maps `Host: <slug>.zailabs.vn` → `/srv/demos/<slug>/` using a strict `[a-z0-9-]+` regex. An unknown slug returns 404.
+2. **One build, one container:** each demo is prerendered to `/<slug>/index.html` with shared hashed assets. Demos nginx maps `Host: <slug>.zailabs.studio` → `/srv/demos/<slug>/` using a strict `[a-z0-9-]+` regex. An unknown slug returns 404.
 3. **Demos are clearly fictional:**
    - Each demo shows a visible "Web mẫu – ví dụ minh họa · làm bởi ZaiLabs" ribbon.
    - Responses carry `X-Robots-Tag: noindex`, so fake shops never get indexed or confused with real businesses, and they don't compete with the main domain.
 4. **Link from the main site:** the Web mẫu page shows real screenshots (generated by a Playwright script) plus a "Xem demo" link to each subdomain.
-- **Exit:** `quan-an.zailabs.vn` loads with a noindex header; `random.zailabs.vn` returns 404; `www` still 301s (exact `server_name` beats the regex).
+- **Exit:** `quan-an.zailabs.studio` loads with a noindex header; `random.zailabs.studio` returns 404; `www` still 301s (exact `server_name` beats the regex).
 
 ### Phase 5: Production hardening (security, CI/CD) · ~2–3 days
 
@@ -240,12 +240,12 @@ zailabs/
 - No host ports in prod compose
 
 **Cloudflare** (documented in `cloudflare/README.md`):
-- **Tunnel public hostnames:** `zailabs.vn`, `www`, and `*.zailabs.vn` → `http://gateway:8080`, with a wildcard DNS CNAME to the tunnel. Universal SSL covers the apex and first-level wildcards.
+- **Tunnel public hostnames:** `zailabs.studio`, `www`, and `*.zailabs.studio` → `http://gateway:8080`, with a wildcard DNS CNAME to the tunnel. Universal SSL covers the apex and first-level wildcards.
 - **TLS and HTTPS:** SSL mode Full, Always Use HTTPS, min TLS 1.2, TLS 1.3, HTTP/3, Early Hints.
 - **HSTS:** start at 6 months; add `includeSubDomains` once the demos are verified.
 - **Protection:** Bot Fight Mode, the free WAF managed rules, and 1 rate-limit rule.
-- **Cache Rule:** cache HTML on `zailabs.vn` at the edge (fast TTFB from the HCM/Hanoi PoPs). The deploy purges it.
-- **Domain extras:** DNSSEC if the .vn registrar supports DS records, CAA records, and Email Routing `hello@zailabs.vn` → Gmail.
+- **Cache Rule:** cache HTML on `zailabs.studio` at the edge (fast TTFB from the HCM/Hanoi PoPs). The deploy purges it.
+- **Domain extras:** DNSSEC if the .vn registrar supports DS records, CAA records, and Email Routing `hello@zailabs.studio` → Gmail.
 
 **Server:**
 - Firewall denies all inbound (the tunnel is outbound only). SSH by key, from LAN/Tailscale only.
@@ -270,7 +270,7 @@ zailabs/
 ### Phase 6: Launch · ~1 day
 1. Search Console (domain property) + Bing Webmaster: submit the sitemap and request indexing of the 14 URLs.
 2. Google Business Profile for ZaiLabs, with NAP matching `config/site.ts`.
-3. Uptime monitor from outside (UptimeRobot/Better Stack free) on zailabs.vn and one demo, alerting by email/Telegram.
+3. Uptime monitor from outside (UptimeRobot/Better Stack free) on zailabs.studio and one demo, alerting by email/Telegram.
 4. **Content gates before go-live:**
    - real prices set (no `[giá – Bảo chốt]`)
    - EN copy approved
@@ -297,10 +297,10 @@ zailabs/
   - `npx lhci autorun` for budgets
 - **HTML is really prerendered:** for every URL in `sitemap.xml`, `curl` returns 200 and the HTML contains the page's h1 text, canonical and both hreflang links. This is a Playwright test plus a CI script.
 - **Stack locally:** `docker compose -f docker-compose.yml -f docker-compose.local.yml up --build`, then:
-  - `curl -H 'Host: zailabs.vn' localhost:8080/dich-vu` → 200
-  - `curl -I -H 'Host: quan-an.zailabs.vn' localhost:8080/` → 200 + `X-Robots-Tag: noindex`
-  - `curl -I -H 'Host: random.zailabs.vn' localhost:8080/` → 404
-  - `-H 'Host: www.zailabs.vn'` → 301
+  - `curl -H 'Host: zailabs.studio' localhost:8080/dich-vu` → 200
+  - `curl -I -H 'Host: quan-an.zailabs.studio' localhost:8080/` → 200 + `X-Robots-Tag: noindex`
+  - `curl -I -H 'Host: random.zailabs.studio' localhost:8080/` → 404
+  - `-H 'Host: www.zailabs.studio'` → 301
 - **Rate limiting uses real IPs:** load-test with `hey` while sending a fixed `CF-Connecting-IP`. That IP gets 429s, while a different IP still gets 200s.
 - **Production checks:**
   - securityheaders.com A, Mozilla Observatory ≥ B+ (A+ once CSP is tight), SSL Labs A+
@@ -310,7 +310,7 @@ zailabs/
   - An external port scan of the server shows nothing open
 
 ## Open items needed from you
-1. Confirm the domain (zailabs.vn?) and where it's registered.
+1. Confirm the domain (zailabs.studio?) and where it's registered.
 2. Final prices for the two pricing cards.
 3. Approve the EN copy I draft.
 4. Real photos/screenshots for the templates, and the founder photo if wanted.

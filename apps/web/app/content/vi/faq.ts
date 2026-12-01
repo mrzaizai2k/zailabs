@@ -15,7 +15,7 @@ export const faq: FaqContent = {
   items: [
     {
       q: "Web có phải của tôi không?",
-      a: "Nội dung, hình và bảng giá là của tiệm. Gói Nhanh nằm trên tên miền của ZaiLabs (tenquan.zailabs.vn), muốn chuyển sang tên miền riêng lúc nào cũng được, chỉ trả thêm tiền tên miền. Gói Riêng, Tiệm Pro và Trợ lý dùng tên miền đứng tên anh chị.",
+      a: "Nội dung, hình và bảng giá là của tiệm. Gói Nhanh nằm trên tên miền của ZaiLabs (tenquan.zailabs.studio), muốn chuyển sang tên miền riêng lúc nào cũng được, chỉ trả thêm tiền tên miền. Gói Riêng, Tiệm Pro và Trợ lý dùng tên miền đứng tên anh chị.",
     },
     {
       q: "Đã có Facebook rồi, cần web làm gì?",

@@ -23,12 +23,12 @@ const DEMOS = [
   {
     name: "sunny-homestay",
     url: "http://sunny-homestay.zailabs.localhost:8088/",
-    shownUrl: "sunny-homestay.zailabs.vn",
+    shownUrl: "sunny-homestay.zailabs.studio",
   },
   {
     name: "nhacocay",
     url: "http://nhacocay.zailabs.localhost:8088/",
-    shownUrl: "nhacocay.zailabs.vn",
+    shownUrl: "nhacocay.zailabs.studio",
   },
   { name: "mrzaizai2k", url: "https://mrzaizai2k.com/", shownUrl: "mrzaizai2k.com" },
 ];

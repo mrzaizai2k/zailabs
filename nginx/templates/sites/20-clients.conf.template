@@ -8,7 +8,7 @@
 # - Unknown or stopped slug: Docker DNS has no such name (or nothing listens) -> 502 -> 404 here.
 # - www.${DOMAIN} and ${DOMAIN} keep their own server blocks: exact names win over this regex.
 # - Docker resolves names per request (resolver in nginx.conf), so the gateway starts
-#   and keeps serving zailabs.vn even when no customer container is running.
+#   and keeps serving zailabs.studio even when no customer container is running.
 server {
     listen 8080;
     server_name ~^(?<slug>[a-z0-9]+(?:-[a-z0-9]+)*)\.${DOMAIN}$;

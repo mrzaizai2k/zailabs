@@ -77,7 +77,7 @@ export type ServicesContent = {
 export type TemplatesContent = {
   meta: PageMeta;
   head: SectionHead;
-  /** Websites ZaiLabs built: customer sites on <slug>.zailabs.vn, or external sites by URL. */
+  /** Websites ZaiLabs built: customer sites on <slug>.zailabs.studio, or external sites by URL. */
   demos: {
     label: string;
     items: DemoSite[];

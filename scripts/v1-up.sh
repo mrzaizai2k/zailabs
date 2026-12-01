@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# V1: bring up zailabs.vn + every customer/demo site on this machine.
+# V1: bring up zailabs.studio + every customer/demo site on this machine.
 #
 # Run the SAME script on the PC and the laptop, so both tunnel connectors serve the same sites
 # (Cloudflare sends each request to whichever machine is online).

@@ -23,9 +23,9 @@ then change the nameservers at the registrar to the two Cloudflare gives you.
 
    | Subdomain | Domain | Service |
    |---|---|---|
-   | *(empty)* | zailabs.vn | `HTTP` → `gateway:8080` |
-   | `www` | zailabs.vn | `HTTP` → `gateway:8080` |
-   | `*` | zailabs.vn | `HTTP` → `gateway:8080` (Phase 4, template demos) |
+   | *(empty)* | zailabs.studio | `HTTP` → `gateway:8080` |
+   | `www` | zailabs.studio | `HTTP` → `gateway:8080` |
+   | `*` | zailabs.studio | `HTTP` → `gateway:8080` (Phase 4, template demos) |
 
    The dashboard creates the DNS CNAMEs for the apex and `www`. For the wildcard, add the
    DNS record yourself: `CNAME * → <tunnel-id>.cfargotunnel.com` (proxied).
@@ -47,11 +47,11 @@ The tunnel already encrypts Cloudflare → server traffic. The settings below ha
 - **Speed**: HTTP/3 on, Early Hints on, Brotli (default).
 - **Security**: Bot Fight Mode on; WAF free managed ruleset on; one rate-limiting rule
   (e.g. > 100 requests / 10 s per IP → block 1 min).
-- **Caching** (Phase 5): Cache Rule "cache everything" for `zailabs.vn` HTML with a short
+- **Caching** (Phase 5): Cache Rule "cache everything" for `zailabs.studio` HTML with a short
   edge TTL; the deploy job purges the cache after each release.
 - **Analytics**: Web Analytics (cookieless) on for the zone.
-- **DNS**: DNSSEC if the .vn registrar supports DS records; CAA record limiting issuers.
-- **Email routing** (optional): `hello@zailabs.vn` → the Gmail inbox.
+- **DNS**: DNSSEC on, with its DS record added at Hostinger; CAA record limiting issuers.
+- **Email routing** (optional): `hello@zailabs.studio` → the Gmail inbox.
 
 ## Why the gateway trusts `CF-Connecting-IP`
 

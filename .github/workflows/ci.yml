@@ -47,19 +47,19 @@ jobs:
       - name: Smoke test through the gateway
         run: |
           for i in $(seq 1 30); do
-            curl -fsS -H 'Host: zailabs.vn' "$BASE/" >/dev/null && break
+            curl -fsS -H 'Host: zailabs.studio' "$BASE/" >/dev/null && break
             sleep 1
           done
           code() { curl -s -o /dev/null -w '%{http_code}' -H "Host: $1" "$BASE$2"; }
-          curl -fsS -H 'Host: zailabs.vn' "$BASE/dich-vu" | grep -q '<h1'
-          test "$(code zailabs.vn /dich-vu/)" = 301   # trailing slash stripped
-          test "$(code zailabs.vn /khong-co)" = 404   # real 404 status
-          test "$(code www.zailabs.vn /)" = 301        # www -> apex
-          curl -sI -H 'Host: zailabs.vn' "$BASE/" | grep -qi '^x-content-type-options: nosniff'
+          curl -fsS -H 'Host: zailabs.studio' "$BASE/dich-vu" | grep -q '<h1'
+          test "$(code zailabs.studio /dich-vu/)" = 301   # trailing slash stripped
+          test "$(code zailabs.studio /khong-co)" = 404   # real 404 status
+          test "$(code www.zailabs.studio /)" = 301        # www -> apex
+          curl -sI -H 'Host: zailabs.studio' "$BASE/" | grep -qi '^x-content-type-options: nosniff'
           # Customer subdomains: only `client-<slug>` containers are reachable; none run in CI.
-          test "$(code random.zailabs.vn /)" = 404       # unknown slug
-          test "$(code web.zailabs.vn /)" = 404          # internal containers are not exposed
-          test "$(code gateway.zailabs.vn /)" = 404
+          test "$(code random.zailabs.studio /)" = 404       # unknown slug
+          test "$(code web.zailabs.studio /)" = 404          # internal containers are not exposed
+          test "$(code gateway.zailabs.studio /)" = 404
       - name: Logs on failure
         if: failure()
         run: $COMPOSE logs --no-color

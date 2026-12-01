@@ -1,5 +1,5 @@
 /**
- * Single source of truth for every public URL on zailabs.vn.
+ * Single source of truth for every public URL on zailabs.studio.
  * Drives: route generation (routes.ts), nav, language switcher,
  * canonical/hreflang tags and the sitemap.
  *

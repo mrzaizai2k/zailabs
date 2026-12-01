@@ -5,7 +5,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-ARG VITE_SITE_URL=https://zailabs.vn
+ARG VITE_SITE_URL=https://zailabs.studio
 ENV VITE_SITE_URL=${VITE_SITE_URL}
 # The SPA fallback is never used (every route is prerendered), so don't ship it.
 RUN npm run build && rm -f build/client/__spa-fallback.html

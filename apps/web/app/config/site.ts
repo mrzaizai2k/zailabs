@@ -5,12 +5,12 @@
  */
 
 export const SITE_URL = (
-  import.meta.env.VITE_SITE_URL ?? "https://zailabs.vn"
+  import.meta.env.VITE_SITE_URL ?? "https://zailabs.studio"
 ).replace(/\/+$/, "");
 
 /**
  * URL of a customer site on its own subdomain, derived from SITE_URL so it follows the build:
- *   https://zailabs.vn                → https://sunny-homestay.zailabs.vn
+ *   https://zailabs.studio                → https://sunny-homestay.zailabs.studio
  *   http://zailabs.localhost:8088     → http://sunny-homestay.zailabs.localhost:8088  (local stack)
  */
 export function clientSiteUrl(slug: string): string {

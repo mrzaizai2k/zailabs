@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Renders public/og.png (1200×630): the card Zalo/Facebook show when a zailabs.vn link is shared.
+ * Renders public/og.png (1200×630): the card Zalo/Facebook show when a zailabs.studio link is shared.
  * Run by hand after changing the wording; same Playwright setup as scripts/shoot-demos.mjs:
  *
  *   docker run --rm -v "$PWD":/work -w /work mcr.microsoft.com/playwright:v1.49.1-noble \
@@ -45,7 +45,7 @@ h1 span { background: linear-gradient(transparent 12%, #c6f432 12%, #c6f432 92%,
 .url { position: absolute; right: 72px; top: 76px; font-weight: 800; font-size: 26px; color: #c6f432; }
 </style></head><body>
 <div class="logo">z<i>ai</i>labs</div>
-<div class="url">zailabs.vn</div>
+<div class="url">zailabs.studio</div>
 <h1>Website cho tiệm nhỏ,<br><span>làm nhanh, giá nhỏ</span></h1>
 <p class="sub"><b>Từ 499.000đ</b> · Xem bản nháp miễn phí · Không ràng buộc</p>
 </body></html>`;
