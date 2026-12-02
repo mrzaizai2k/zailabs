@@ -233,3 +233,6 @@ test-results/
 .env
 .env.*
 !.env.example
+
+# Deploy sync paused on this machine (scripts/v1-up.sh --local)
+.sync-paused

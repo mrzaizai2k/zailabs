@@ -60,8 +60,61 @@ jobs:
           test "$(code random.zailabs.studio /)" = 404       # unknown slug
           test "$(code web.zailabs.studio /)" = 404          # internal containers are not exposed
           test "$(code gateway.zailabs.studio /)" = 404
+          test "$(code staging.zailabs.studio /)" = 404      # web-staging is not started in CI
       - name: Logs on failure
         if: failure()
         run: $COMPOSE logs --no-color
       - if: always()
         run: $COMPOSE down
+
+  # Push to main only: build the images the machines run (see docs/deploy.md).
+  #   zailabs-web:staging-<sha> + :staging   -> staging.zailabs.studio, picked up by scripts/sync.sh
+  #   zailabs-web:prod-<sha>, zailabs-gateway:prod-<sha>   -> become :prod via the promote workflow
+  publish:
+    name: Publish images (staging now, prod on promote)
+    runs-on: ubuntu-latest
+    needs: [web, stack]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      packages: write
+    env:
+      REGISTRY: ghcr.io/${{ github.repository_owner }}
+      SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: zailabs-web (staging)
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/web
+          push: true
+          build-args: VITE_SITE_URL=https://staging.zailabs.studio
+          tags: |
+            ${{ env.REGISTRY }}/zailabs-web:staging-${{ env.SHA }}
+            ${{ env.REGISTRY }}/zailabs-web:staging
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+      - name: zailabs-web (prod)
+        uses: docker/build-push-action@v6
+        with:
+          context: apps/web
+          push: true
+          build-args: VITE_SITE_URL=https://zailabs.studio
+          tags: ${{ env.REGISTRY }}/zailabs-web:prod-${{ env.SHA }}
+          cache-from: type=gha,scope=web
+      - name: zailabs-gateway
+        uses: docker/build-push-action@v6
+        with:
+          context: nginx
+          push: true
+          tags: ${{ env.REGISTRY }}/zailabs-gateway:prod-${{ env.SHA }}
+      - name: Summary
+        run: |
+          echo "Staging: https://staging.zailabs.studio is updating to \`${SHA::7}\` (each machine syncs within ~2 min)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Production: run **Promote to production** with \`${SHA::7}\` when staging looks right." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,23 @@
+# Staging of the main site: https://staging.${DOMAIN}  ->  web-staging (newest commit on main).
+# Exact name, so it wins over the customer regex in 20-clients (which would look for client-staging).
+# Customer staging sites (<slug>-staging.${DOMAIN}) need nothing here: 20-clients routes them to
+# client-<slug>-staging, and those images send their own noindex header.
+server {
+    listen 8080;
+    server_name staging.${DOMAIN};
+
+    location / {
+        set $upstream http://web-staging:8080;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy.conf;
+        # The main site has no noindex switch of its own, so staging gets it here.
+        proxy_hide_header X-Robots-Tag;
+        add_header X-Robots-Tag "noindex, nofollow" always;
+    }
+
+    error_page 502 503 504 =404 @no_site;
+    location @no_site {
+        default_type text/plain;
+        return 404 "Not found\n";
+    }
+}

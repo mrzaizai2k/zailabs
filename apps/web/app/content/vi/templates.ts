@@ -27,7 +27,7 @@ export const templates: TemplatesContent = {
       {
         name: "Nhà Có Cây Quy Nhơn",
         kind: "Tiệm cây · Web mẫu",
-        body: "Cửa hàng cây lọc theo loại, giỏ cây gửi đơn qua Messenger hoặc Zalo, góc quà tặng theo mùa và sổ tay chăm cây. Có tiếng Anh.",
+        body: "Cửa hàng cây lọc theo loại, bảng giá cây, nhắn tiệm qua Messenger hoặc Zalo, góc quà tặng theo mùa và sổ tay chăm cây. Có tiếng Anh.",
         slug: "nhacocay",
         image: "/demos/nhacocay.webp",
         cta: "Xem web demo →",

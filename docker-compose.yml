@@ -1,9 +1,13 @@
 # Production stack (runs on the server; reached only through the Cloudflare Tunnel).
 #
-#   Cloudflare edge ─► cloudflared ─► gateway (nginx, host routing, rate limits) ─► web
+#   Cloudflare edge ─► cloudflared ─► gateway (nginx, host routing, rate limits) ─► web          zailabs.studio
+#                                                                                  ├► web-staging  staging.zailabs.studio
 #                                                                                  └► client-<slug> (customer sites, other repos)
 #
-# No service publishes a host port. Local testing: see docker-compose.local.yml.
+# No service publishes a host port, and nothing is built here: images come from GHCR, built by CI.
+#   :staging  newest commit on main (CI)          :prod  promoted by the "Promote to production" workflow
+# scripts/sync.sh pulls and restarts this stack on every machine (see docs/deploy.md).
+# Local development builds from source: see docker-compose.local.yml.
 
 x-hardening: &hardening
   read_only: true
@@ -21,11 +25,7 @@ x-hardening: &hardening
 services:
   web:
     <<: *hardening
-    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-web:${IMAGE_TAG:-latest}
-    build:
-      context: ./apps/web
-      args:
-        VITE_SITE_URL: https://${DOMAIN:-zailabs.studio}
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-web:${IMAGE_TAG:-prod}
     tmpfs:
       - /tmp
     networks:
@@ -36,11 +36,23 @@ services:
           cpus: "0.50"
           memory: 128M
 
+  # The newest commit on main, built with SITE_URL https://staging.<domain>. The gateway adds noindex.
+  web-staging:
+    <<: *hardening
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-web:${STAGING_TAG:-staging}
+    tmpfs:
+      - /tmp
+    networks:
+      - edge
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 64M
+
   gateway:
     <<: *hardening
-    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-gateway:${IMAGE_TAG:-latest}
-    build:
-      context: ./nginx
+    image: ${IMAGE_REGISTRY:-ghcr.io/mrzaizai2k}/zailabs-gateway:${IMAGE_TAG:-prod}
     environment:
       DOMAIN: ${DOMAIN:-zailabs.studio}
     tmpfs:

@@ -78,17 +78,21 @@ One-time, in the Cloudflare dashboard:
    plus a proxied `CNAME * → <tunnel-id>.cfargotunnel.com` (see [`cloudflare/README.md`](cloudflare/README.md)).
 3. Web Analytics (cookieless) for `zailabs.studio`; add the domain to Google Search Console.
 
-On each machine:
+Releases go **dev (local) → staging → production** for every site. CI builds the images, and
+both machines pull them on their own every 2 minutes. Full guide: [`docs/deploy.md`](docs/deploy.md).
+
+On each machine, once:
 
 ```bash
 cp .env.example .env         # DOMAIN=zailabs.studio, the SAME TUNNEL_TOKEN on both machines
-scripts/v1-up.sh             # zailabs + every repo in clients.list, tunnel on
+scripts/install-sync.sh      # timer: keeps prod + staging of every site on the released images
 ```
 
-- Add a customer/demo site: add its repo path to `clients.list`, then run `scripts/v1-up.sh` on **both** machines.
-  A machine missing a site answers 404 for part of the traffic.
+- Release: push to `main` → check `staging.zailabs.studio` / `<slug>-staging.zailabs.studio` →
+  GitHub Actions → **Promote to production**.
+- Add a customer/demo site: see "Add a customer site" in `docs/deploy.md`. Both machines pick it up by themselves.
 - Windows: start Docker Desktop on login (Settings → General) and turn off sleep on the PC.
-- Coding on the laptop: run `scripts/v1-up.sh --local` there, so visitors never hit a half-done build.
+- Coding on a deploy machine: `scripts/v1-up.sh --local` (pauses sync; `scripts/sync.sh --resume` to go back).
 - Uptime: a free UptimeRobot / Better Stack check on `https://zailabs.studio`, `https://sunny-homestay.zailabs.studio` and `https://nhacocay.zailabs.studio`.
 - Demo card images: `apps/web/scripts/shoot-demos.mjs`; link-preview image: `apps/web/scripts/make-og.mjs`.
 
@@ -97,13 +101,8 @@ the SAD doc and [`docs/hosting-plan.md`](docs/hosting-plan.md).
 
 ## Deploy (server)
 
-```bash
-cp .env.example .env    # set DOMAIN and TUNNEL_TOKEN
-docker compose up -d --build
-```
-
-See [`cloudflare/README.md`](cloudflare/README.md) for the tunnel and dashboard settings.
-CI/CD with images on GHCR and a self-hosted runner deploy is Phase 5 in the plan.
+See [`docs/deploy.md`](docs/deploy.md) (release flow, machine setup) and
+[`cloudflare/README.md`](cloudflare/README.md) (tunnel and dashboard settings).
 
 ## Before launch (open items)
 
